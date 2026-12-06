@@ -109,6 +109,15 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
+            href={PERSON.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full border border-border bg-background/60 px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-[#3A3A3A] hover:text-primary sm:inline-flex"
+          >
+            CV
+          </a>
+
+          <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
@@ -170,17 +179,30 @@ export function Navbar() {
                 );
               })}
             </ul>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#contact", "contact");
-              }}
-              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-background"
-            >
-              <span>Say Hi</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="mt-3 flex flex-col gap-2">
+              <a
+                href={PERSON.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex w-full items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2.5 text-sm font-medium text-primary"
+              >
+                <span>View CV (PDF)</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("#contact", "contact");
+                }}
+                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-background"
+              >
+                <span>Say Hi</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

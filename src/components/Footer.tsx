@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight, FileText } from "lucide-react";
 import { PERSON } from "../data/portfolio";
 import { usePrefersReducedMotion } from "../utils/motion";
 
@@ -30,11 +30,31 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 text-xs text-primary/90">
             <span className="h-2 w-2 rounded-full bg-accent-gradient" aria-hidden="true" />
             <span>Available for opportunities</span>
           </div>
+
+          <a
+            href={PERSON.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs text-muted transition-colors hover:border-[#3A3A3A] hover:text-primary"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
+          <a
+            href={PERSON.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs text-muted transition-colors hover:border-[#3A3A3A] hover:text-primary"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>CV</span>
+          </a>
 
           <button
             type="button"

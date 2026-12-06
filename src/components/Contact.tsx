@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin, Phone } from "lucide-react";
 import { PERSON } from "../data/portfolio";
 import { gsap, usePrefersReducedMotion } from "../utils/motion";
 
@@ -147,7 +147,47 @@ export function Contact() {
 
             <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-sm text-muted sm:text-base">
               <MapPin className="h-4 w-4 text-[#89AACC]" aria-hidden="true" />
-              <span>{PERSON.location}</span>
+              <span>{PERSON.fullAddress}</span>
+            </div>
+
+            <a
+              href={PERSON.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-sm text-primary transition-colors hover:border-[#333333] hover:text-[#89AACC] sm:text-base"
+            >
+              <span className="inline-flex items-center gap-3">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 fill-current text-[#89AACC]"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn Profile</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-muted" aria-hidden="true" />
+            </a>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
+              <a
+                href={PERSON.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 text-sm text-primary transition-colors hover:text-[#89AACC] sm:text-base"
+              >
+                <FileText className="h-4 w-4 text-[#89AACC]" aria-hidden="true" />
+                <span>Curriculum Vitae (PDF)</span>
+              </a>
+
+              <a
+                href={PERSON.cvUrl}
+                download={PERSON.cvFileName}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted transition-colors hover:border-[#3A3A3A] hover:text-primary"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Download</span>
+              </a>
             </div>
           </div>
         </div>

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace with your deployed domain when publishing
-Sitemap: https://masum.example.com/sitemap.xml
+Sitemap: https://masum-portfolio1.vercel.app/sitemap.xml
